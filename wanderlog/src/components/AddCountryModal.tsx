@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 
 // Nomes em inglês têm de coincidir com o GeoJSON do Natural Earth
-const COUNTRIES = [
+export const COUNTRIES = [
   { code: 'AF', name: 'Afghanistan' }, { code: 'AL', name: 'Albania' },
   { code: 'DZ', name: 'Algeria' }, { code: 'AO', name: 'Angola' },
   { code: 'AR', name: 'Argentina' }, { code: 'AM', name: 'Armenia' },

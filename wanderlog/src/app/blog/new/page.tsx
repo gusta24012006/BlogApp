@@ -7,6 +7,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import dynamic from 'next/dynamic'
 import type { Block } from '@/components/editor/BlockEditor'
+import CountryPicker from '@/components/CountryPicker'
 
 const BlockEditor = dynamic(() => import('@/components/editor/BlockEditor'), { ssr: false })
 const ThemePanel = dynamic(() => import('@/components/editor/ThemePanel'), { ssr: false })
@@ -72,6 +73,7 @@ function BlogNewContent() {
   }, [router, editId])
 
   const handleSave = async (publish: boolean) => {
+    if (!countryCode) { alert('Escolhe o país do blog'); return }
     if (!title.trim()) { alert('Adiciona um título ao blog'); return }
     setSaving(true)
 
@@ -92,6 +94,22 @@ function BlogNewContent() {
   const flag = countryCode.toUpperCase().replace(/./g, (c: string) =>
     String.fromCodePoint(c.charCodeAt(0) + 127397)
   )
+
+  // Blog novo sem país (aberto pelo botão "+"): escolher primeiro o país
+  if (!editId && !countryCode) {
+    if (!userId) return null
+    return (
+      <CountryPicker
+        userId={userId}
+        onCancel={() => router.back()}
+        onPick={(c) => {
+          setCountryCode(c.code)
+          setCountryName(c.name)
+          router.replace(`/blog/new?country=${c.code}&name=${encodeURIComponent(c.name)}`)
+        }}
+      />
+    )
+  }
 
   if (loadingPost) return (
     <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F5F0E8', color: '#8A7A65', fontFamily: 'Georgia, serif' }}>
