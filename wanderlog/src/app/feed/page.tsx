@@ -420,12 +420,15 @@ export default function FeedPage() {
 
       {/* Lista de países não vistos — lado esquerdo */}
       {activeAuthor && !showSheet && (activeAuthor.highlightCountries || []).length > 0 && (
+        // Fica entre os filtros de continente (topo) e a barra de stories (fundo);
+        // se houver muitos países, faz scroll em vez de ficar por baixo dos avatares.
         <div style={{
-          position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)',
-          zIndex: 22, display: 'flex', flexDirection: 'column', gap: 8,
+          position: 'absolute', left: 12, top: 160, bottom: 210,
+          zIndex: 22, display: 'flex', flexDirection: 'column',
+          overflowY: 'auto', scrollbarWidth: 'none',
         }}>
+          <div style={{ margin: 'auto 0', display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
           {(activeAuthor.highlightCountries || []).map(country => {
-            const flag = country.slice(0, 2) // fallback simples
             return (
               <button
                 key={country}
@@ -445,6 +448,7 @@ export default function FeedPage() {
               </button>
             )
           })}
+          </div>
         </div>
       )}
 
