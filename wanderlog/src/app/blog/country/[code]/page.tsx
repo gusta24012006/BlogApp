@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { useGoBack } from '@/lib/navigation'
 
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');`
 
@@ -25,6 +26,7 @@ export default function CountryBlogPage() {
   // Vindo do feed ("Encontrar"): mostrar os posts publicados de outros utilizadores,
   // e não os do próprio utilizador (que levavam ao editor quando não havia nenhum).
   const exploreMode = useSearchParams().get('from') === 'feed'
+  const goBack = useGoBack(exploreMode ? '/feed' : '/dashboard')
 
   const [posts, setPosts] = useState<Post[]>([])
   const [loading, setLoading] = useState(true)
@@ -110,7 +112,7 @@ export default function CountryBlogPage() {
         borderBottom: '1px solid rgba(184,168,152,0.15)',
         padding: '12px 20px', display: 'flex', alignItems: 'center', gap: 12,
       }}>
-        <button onClick={() => router.push(exploreMode ? '/feed' : '/dashboard')} style={{
+        <button onClick={goBack} style={{
           background: 'none', border: 'none', cursor: 'pointer',
           color: '#8A7A65', display: 'flex', alignItems: 'center',
         }}>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { useGoBack } from '@/lib/navigation'
 
 interface Profile {
   id: string
@@ -128,6 +129,7 @@ export default function FollowsPage() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const username = params.username as string
+  const goBack = useGoBack(`/user/${username}`)
   const tab = (searchParams.get('tab') || 'followers') as 'followers' | 'following'
 
   const [profiles, setProfiles] = useState<Profile[]>([])
@@ -198,7 +200,7 @@ export default function FollowsPage() {
         padding: '12px 20px',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-          <button onClick={() => router.back()} style={{
+          <button onClick={goBack} style={{
             background: 'none', border: 'none', cursor: 'pointer',
             color: '#8A7A65', display: 'flex', alignItems: 'center',
           }}>

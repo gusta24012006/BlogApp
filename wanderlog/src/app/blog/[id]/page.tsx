@@ -5,6 +5,7 @@ import { sanitizeHtml } from '@/lib/sanitize'
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { useGoBack } from '@/lib/navigation'
 import PostActions from '@/components/PostActions'
 
 interface Block {
@@ -93,6 +94,7 @@ function renderBlock(block: Block, theme: Theme) {
 export default function BlogByIdPage() {
   const params = useParams()
   const router = useRouter()
+  const goBack = useGoBack('/feed')
   const postId = params.id as string
 
   const [post, setPost] = useState<Post | null>(null)
@@ -110,7 +112,7 @@ export default function BlogByIdPage() {
         .eq('id', postId)
         .maybeSingle() // o RLS só devolve rascunhos ao próprio autor
 
-      if (!data) { router.push('/feed'); return }
+      if (!data) { router.replace('/feed'); return }
       setPost(data)
       setLoading(false)
     }
@@ -142,14 +144,7 @@ export default function BlogByIdPage() {
         padding: '12px 20px', display: 'flex', alignItems: 'center', gap: 12,
         fontFamily: "'DM Sans', system-ui",
       }}>
-        <button onClick={() => {
-          const ref = document.referrer
-          if (ref && ref.includes(window.location.hostname) && !ref.includes('/blog')) {
-            router.back()
-          } else {
-            router.push('/dashboard')
-          }
-        }} style={{
+        <button onClick={goBack} style={{
           background: 'none', border: 'none', cursor: 'pointer',
           color: '#8A7A65', display: 'flex', alignItems: 'center',
         }}>
