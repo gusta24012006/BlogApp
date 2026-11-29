@@ -154,6 +154,7 @@ docs/                      README images
 - [ ] Follow requests for private profiles
 - [ ] In Discover mode, hide blogs already viewed and stop a country glowing once it has nothing left to read
 - [ ] "Surprise me" button: the globe spins and zooms into a random country with an unread blog
+- [ ] Custom cover image for each visited country, chosen by the user and shown when the country is opened on their globe
 - [ ] Set up a custom email service for account confirmation
 - [ ] Split the `Globe.tsx` component into smaller components
 - [ ] Automated tests
