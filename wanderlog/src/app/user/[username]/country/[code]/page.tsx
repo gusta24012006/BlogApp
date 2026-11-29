@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { useGoBack } from '@/lib/navigation'
 
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');`
 
@@ -24,6 +25,7 @@ export default function UserCountryBlogPage() {
   const countryCode = params.code as string
   const searchParams = useSearchParams()
   const from = searchParams.get('from')
+  const goBack = useGoBack(from === 'feed' ? '/feed' : `/user/${username}`)
 
   const [posts, setPosts] = useState<Post[]>([])
   const [loading, setLoading] = useState(true)
@@ -45,7 +47,7 @@ export default function UserCountryBlogPage() {
         .eq('published', true)
         .order('created_at', { ascending: false })
 
-      if (!data || data.length === 0) { router.push(`/user/${username}`); return }
+      if (!data || data.length === 0) { router.replace(`/user/${username}`); return }
 
       setPosts(data)
       setCountryName(data[0].country_name)
@@ -77,10 +79,7 @@ export default function UserCountryBlogPage() {
         borderBottom: '1px solid rgba(184,168,152,0.15)',
         padding: '12px 20px', display: 'flex', alignItems: 'center', gap: 12,
       }}>
-        <button onClick={() => {
-          if (from === 'feed') router.push('/feed')
-          else router.replace(`/user/${username}`)
-        }} style={{
+        <button onClick={goBack} style={{
           background: 'none', border: 'none', cursor: 'pointer',
           color: '#8A7A65', display: 'flex', alignItems: 'center',
         }}>

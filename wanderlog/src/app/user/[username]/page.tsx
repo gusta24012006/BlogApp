@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { useGoBack } from '@/lib/navigation'
 import { CONTINENT_NAMES, CONTINENT_PT } from '@/lib/continents'
 import dynamic from 'next/dynamic'
 
@@ -23,6 +24,7 @@ function loadScript(src: string): Promise<void> {
 export default function UserProfilePage() {
   const params = useParams()
   const router = useRouter()
+  const goBack = useGoBack('/search')
   const username = params.username as string
 
   const [profile, setProfile] = useState<any>(null)
@@ -47,8 +49,8 @@ export default function UserProfilePage() {
       const { data: profileData } = await supabase
         .from('profiles').select('*').eq('username', username).maybeSingle()
 
-      if (!profileData) { router.push('/search'); return }
-      if (user?.id === profileData.id) { router.push('/dashboard'); return }
+      if (!profileData) { router.replace('/search'); return }
+      if (user?.id === profileData.id) { router.replace('/dashboard'); return }
 
       setProfile(profileData)
 
@@ -103,7 +105,7 @@ export default function UserProfilePage() {
       {/* Header */}
       <div style={{ padding: '52px 20px 16px', background: '#F5F0E8', flexShrink: 0 }}>
         <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-          <button onClick={() => router.push('/search')} style={{
+          <button onClick={goBack} style={{
             background: 'none', border: 'none', cursor: 'pointer',
             color: '#8A7A65', flexShrink: 0, padding: '4px 0',
             display: 'flex', alignItems: 'center',

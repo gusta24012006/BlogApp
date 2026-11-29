@@ -86,7 +86,7 @@ function BlogNewContent() {
 
     setSaving(false)
     if (error) { alert('Erro ao guardar: ' + error.message); return }
-    router.push(editId ? `/blog/${editId}` : '/dashboard')
+    router.replace(editId ? `/blog/${editId}` : '/dashboard')
   }
 
   const flag = countryCode.toUpperCase().replace(/./g, (c: string) =>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { useGoBack } from '@/lib/navigation'
 
 interface Post {
   id: string
@@ -19,6 +20,7 @@ interface Post {
 export default function CountryPage() {
   const params = useParams()
   const router = useRouter()
+  const goBack = useGoBack('/dashboard')
   const countryName = decodeURIComponent(params.country as string)
 
   const [posts, setPosts] = useState<Post[]>([])
@@ -87,7 +89,7 @@ export default function CountryPage() {
           setTimeout(() => {
             document.body.style.opacity = ''
             document.body.style.transition = ''
-            router.push('/dashboard')
+            goBack()
           }, 300)
         }} style={{
           background: 'none', border: 'none', cursor: 'pointer',
