@@ -1,0 +1,29 @@
+# Mantém o projeto Supabase (plano gratuito) ativo: o Supabase pausa projetos
+# sem atividade na base de dados durante 7 dias. Este job faz uma leitura real
+# à tabela posts uma vez por dia. Usa a chave pública (anon), sujeita ao RLS.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # todos os dias às 09:17 UTC
+  workflow_dispatch: # permite correr à mão no separador Actions
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta à base de dados
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Faltam os secrets SUPABASE_URL e/ou SUPABASE_ANON_KEY no repositório." >&2
+            exit 1
+          fi
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/posts?select=id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          echo "Resposta do Supabase: $status"
+          [ "$status" = "200" ]
